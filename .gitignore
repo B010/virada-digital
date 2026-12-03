@@ -1,1 +1,4 @@
 *.zip
+.claude/
+prompt-logo-gpt.md
+intro-video/record.html

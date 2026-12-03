@@ -72,6 +72,78 @@ section{padding:var(--sec) 0}
 .list a span.arr{font-size:26px;transition:transform .4s var(--ease);color:var(--orange)}
 .list a:hover{padding-left:20px;color:var(--orange)}
 .list a:hover .arr{transform:translate(6px,-6px)}
+/* serviços: lista lateral + projetos */
+.svc{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(32px,5vw,80px);align-items:start}
+.list button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:28px 0;border-bottom:1px solid rgba(255,244,238,.14);font:300 clamp(24px,3vw,40px)/1.1 "Fraunces",serif;letter-spacing:-.02em;transition:padding .4s var(--ease),color .3s}
+.list button small{display:block;font:400 15px/1.5 "DM Sans";color:var(--mute);margin-top:8px;letter-spacing:0}
+.list button .arr{font-size:26px;color:var(--orange);transition:transform .4s var(--ease)}
+.list button:hover,.list button.on{padding-left:20px;color:var(--orange)}
+.list button.on .arr{transform:rotate(45deg)}
+.list button:focus-visible{outline:2px solid var(--pink);outline-offset:4px}
+.work{position:sticky;top:110px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.work .lbl{grid-column:1/-1}
+.work .lbl{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.proj{display:flex;flex-direction:column;border-radius:6px;overflow:hidden;background:var(--bg2);animation:pin .6s var(--ease) both}
+.proj .cover{background:var(--c,var(--pink)) center top/cover no-repeat;position:relative;overflow:hidden;aspect-ratio:16/10}
+.proj .cover.shot::before{display:none}
+.proj .cover.shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.proj .cover.bitc{display:grid;place-items:center}
+.proj .cover.bitc img{width:26%;height:auto;object-fit:contain;image-rendering:pixelated}
+.proj .cover.shot img{transition:transform .6s var(--ease)}
+.proj:hover .cover.shot img{transform:scale(1.04)}
+.proj .cover::before{content:"";position:absolute;width:90%;aspect-ratio:1;right:-30%;bottom:-30%;background:var(--plum);opacity:.35;border-radius:50%}
+.proj .body{padding:16px 18px 18px}
+.proj h4{font:300 21px/1.15 "Fraunces",serif;margin-bottom:4px}
+.proj p{color:var(--mute);font-size:13px;line-height:1.45}
+.proj .lnk{display:inline-block;margin-top:12px;font-size:13px;color:var(--orange)}
+@keyframes pin{from{opacity:0;transform:translateY(16px)}}
+.prod[hidden]{display:none}
+/* app do Freedom no modal */
+.prod.p-app{display:block;background:var(--bg2);min-height:0;--a:var(--orange)}
+.prod.p-app:hover{transform:none}
+.p-app .top{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;padding:clamp(28px,4vw,48px) clamp(28px,4vw,48px) 24px}
+.p-app .tag{color:var(--a);opacity:1}
+.p-app h3{font-size:clamp(40px,5vw,72px);margin:10px 0 14px}
+.p-app p{color:var(--mute);max-width:52ch;font-size:16px}
+.p-app ul{margin-top:18px}
+.p-app li{border-color:rgba(255,255,255,.2);color:var(--ink)}
+.p-app .go{background:var(--a);color:#111;white-space:nowrap}
+.p-app .from{font-size:12px;color:var(--mute);margin-top:14px}
+.p-app .from b{color:var(--ink);font-weight:500}
+.p-app .main{margin:0 clamp(16px,3vw,48px);border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.08);box-shadow:0 30px 60px -30px #000}
+.p-app .main img{display:block;width:100%}
+.p-app .thumbs{display:flex;gap:10px;padding:16px clamp(16px,3vw,48px) clamp(24px,3vw,40px)}
+.p-app .thumbs button{all:unset;cursor:pointer;width:120px;border-radius:8px;overflow:hidden;border:2px solid transparent;opacity:.6;transition:.3s}
+.p-app .thumbs button.on,.p-app .thumbs button:hover{border-color:var(--a);opacity:1}
+.p-app .thumbs img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+@media(max-width:700px){.p-app .top{grid-template-columns:1fr}}
+/* produtos próprios (abre ao clicar em "Ver projeto") */
+#projeto{border:0;padding:0;background:none;color:var(--ink);width:min(1100px,92vw);max-height:90vh;margin:auto;overflow:auto}
+#projeto::backdrop{background:rgba(20,4,16,.75);backdrop-filter:blur(6px)}
+#projeto[open]{animation:pin .5s var(--ease)}
+#projeto .close{position:sticky;top:12px;float:right;margin:12px 12px -56px 0;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:var(--cream);color:var(--plum);font-size:18px;cursor:pointer}
+.proj .lnk{font:inherit;font-size:13px;background:none;border:0;padding:0;cursor:pointer}
+
+.prods{display:grid;gap:24px}
+.prod{display:grid;grid-template-columns:1.1fr 1fr;border-radius:6px;overflow:hidden;min-height:440px;transition:transform .5s var(--ease)}
+.prod:hover{transform:translateY(-6px)}
+.prod .txt{padding:clamp(32px,4vw,56px);display:flex;flex-direction:column;justify-content:center;gap:18px}
+.prod .tag{font-size:13px;letter-spacing:.2em;text-transform:uppercase;opacity:.8}
+.prod h3{font-size:clamp(44px,6vw,88px)}
+.prod p{max-width:40ch;font-size:17px;opacity:.9}
+.prod ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.prod li{font-size:13px;padding:6px 14px;border-radius:999px;border:1px solid currentColor;opacity:.85}
+.prod .go{align-self:flex-start;padding:14px 26px;border-radius:999px;font-size:14px;font-weight:500;transition:transform .3s var(--ease)}
+.prod .go:hover{transform:translateY(-2px)}
+.prod .art{position:relative;overflow:hidden;display:grid;place-items:center}
+.p-bit{background:var(--pink)} .p-bit .go{background:var(--plum)}
+.p-bit .art{background:var(--plum)}
+.p-bit .art::before{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:var(--red);opacity:.5}
+.p-bit .art img{position:relative;width:min(220px,50%);image-rendering:pixelated;animation:bob 3s ease-in-out infinite}
+.p-bit .bubble{position:absolute;top:18%;right:12%;background:var(--cream);color:var(--plum);padding:10px 16px;border-radius:16px 16px 16px 4px;font-size:14px;max-width:22ch}
+@media(max-width:860px){.prod{grid-template-columns:1fr}.prod .art{min-height:280px}}
+@media(max-width:860px){.svc{grid-template-columns:1fr}.work{position:static}}
+@media(max-width:520px){.work{grid-template-columns:1fr}}
 
 /* stats */
 .stats{background:var(--cream);color:var(--plum)}
@@ -99,6 +171,19 @@ section{padding:var(--sec) 0}
 .final h2{font-size:clamp(40px,8vw,120px);max-width:14ch;margin:0 auto 40px}
 .final h2 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .final .cta{display:inline-block;padding:18px 36px;font-size:16px}
+.lead{max-width:720px;margin:0 auto 32px;text-align:left;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.lead .full{grid-column:1/-1}
+.lead label{display:flex;flex-direction:column;gap:6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.lead input,.lead select,.lead textarea{font:inherit;font-size:16px;text-transform:none;letter-spacing:0;color:var(--ink);background:rgba(255,244,238,.06);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px 16px;outline:none;transition:border-color .3s,background .3s}
+.lead select option{background:var(--bg2)}
+.lead textarea{min-height:120px;resize:vertical}
+.lead input:focus,.lead select:focus,.lead textarea:focus{border-color:var(--pink);background:rgba(255,244,238,.1)}
+.lead button{justify-self:center;border:0;color:var(--ink);cursor:pointer;font-family:inherit}
+.lead button:disabled{opacity:.6;cursor:wait}
+.lead .msg{text-align:center;min-height:1.6em;color:var(--mute)}
+.final .alt{color:var(--mute);font-size:15px}
+.final .alt a{text-decoration:underline}
+@media(max-width:640px){.lead{grid-template-columns:1fr}}
 footer{padding:48px 0;border-top:1px solid rgba(255,244,238,.15);color:var(--mute);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
 
@@ -240,13 +325,24 @@ body:not(.ready) .line1>span,body:not(.ready) .line2>span{animation-play-state:p
   <section id="servicos" style="padding-top:0">
     <div class="wrap">
       <div class="head rv"><span class="eyebrow">Serviços /</span><h2>O que construímos</h2></div>
-      <div class="list">
-        <a class="rv" href="#contato"><div>Aplicações web<small>Plataformas, painéis e sistemas sob medida.</small></div><span class="arr">↗</span></a>
-        <a class="rv" href="#contato"><div>Apps mobile<small>iOS e Android com experiência nativa.</small></div><span class="arr">↗</span></a>
-        <a class="rv" href="#contato"><div>Automação e integrações<small>APIs, fluxos e rotinas que tiram trabalho manual do caminho.</small></div><span class="arr">↗</span></a>
-        <a class="rv" href="#contato"><div>IA aplicada<small>Agentes e recursos inteligentes dentro do seu produto.</small></div><span class="arr">↗</span></a>
-        <a class="rv" href="#contato"><div>Design de produto<small>UX, UI e identidade digital.</small></div><span class="arr">↗</span></a>
+      <div class="svc">
+        <div class="list">
+          <button class="rv on" data-f="web"><div>Aplicações web<small>Plataformas, painéis e sistemas sob medida.</small></div><span class="arr">↗</span></button>
+          <button class="rv" data-f="mobile"><div>Apps mobile<small>iOS e Android com experiência nativa.</small></div><span class="arr">↗</span></button>
+          <button class="rv" data-f="auto"><div>Automação e integrações<small>APIs, fluxos e rotinas que tiram trabalho manual do caminho.</small></div><span class="arr">↗</span></button>
+          <button class="rv" data-f="ia"><div>IA aplicada<small>Agentes e recursos inteligentes dentro do seu produto.</small></div><span class="arr">↗</span></button>
+          <button class="rv" data-f="design"><div>Design de produto<small>UX, UI e identidade digital.</small></div><span class="arr">↗</span></button>
+        </div>
+        <div class="work" id="work"><span class="lbl">Projetos</span></div>
       </div>
+      <!-- ESBOÇO: trocar pelos projetos reais. c = cor da capa (ou troque por uma imagem) -->
+      <script type="application/json" id="projetos">{
+        "web":[{"t": "Ritmo", "d": "Hábitos do dia, sequências e consistência semanal.", "img": "img/freedom/ritmo.jpg", "p": "app", "a": "#a3e635", "u": "https://habit-tracker-a280c.web.app", "tag": "Produtividade · Web", "long": "Um rastreador de hábitos que transforma constância em algo visível: progresso do dia, sequência, consistência semanal e um histórico estilo mapa de calor.", "f": ["Sequências", "Mapa de calor", "Insights", "Tema claro/escuro"], "s": ["ritmo"]}, {"t": "Radar", "d": "Busca vagas reais e organiza candidaturas em quadro.", "img": "img/freedom/radar.jpg", "p": "app", "a": "#22d3ee", "u": "https://radar-a280c.web.app", "tag": "Carreira · Web", "long": "Busca vagas reais por cargo e região e leva cada uma para um quadro de etapas — salva, aplicado, entrevista, oferta — com resumo e estatísticas.", "f": ["Vagas reais", "Kanban", "Estatísticas", "Follow-ups"], "s": ["radar", "radar-busca"]}, {"t": "Estante", "d": "Busca livros por capa e organiza o que você lê.", "img": "img/freedom/estante.jpg", "p": "app", "a": "#facc15", "u": "https://estante-a280c.web.app", "tag": "Leitura · Web", "long": "Uma estante digital: busca livros com capa, organiza entre quero ler, lendo e lidos, e acompanha a meta de leitura do ano.", "f": ["Busca com capas", "Quadro de leitura", "Meta anual", "Avaliações"], "s": ["estante", "estante-quadro"]}, {"t": "Controle Financeiro", "d": "Contas da casa divididas mês a mês, com alertas.", "img": "img/freedom/controle-financeiro.jpg", "p": "app", "a": "#fb923c", "u": "https://controlefinanceiro-a280c.web.app", "tag": "Finanças · Web", "long": "Despesas da casa num só lugar, divididas de forma proporcional à renda de cada pessoa, com recorrências, parcelas e alerta de contas a vencer.", "f": ["Divisão proporcional", "Recorrentes", "Parcelas", "Contas a vencer"], "s": ["controle-financeiro"]}, {"t": "Rachou", "d": "Divide gastos do rolê e mostra quem deve quem.", "img": "img/freedom/rachou.jpg", "p": "app", "a": "#c084fc", "u": "https://rachou-a280c.web.app", "tag": "Finanças · Web", "long": "Lança as despesas do grupo e o app calcula os saldos e sugere o menor número de transferências para todo mundo ficar quite.", "f": ["Grupos", "Saldos automáticos", "Quitações sugeridas", "Divisão flexível"], "s": ["rachou"]}, {"t": "Mercado", "d": "Lista de compras compartilhada com catálogo pronto.", "img": "img/freedom/mercado.jpg", "p": "app", "a": "#c084fc", "u": "https://mercado-a280c.web.app", "tag": "Dia a dia · Web", "long": "Monte a lista tocando nos produtos de um catálogo por categoria, compartilhe com a família e use o modo “estou no mercado” na hora da compra.", "f": ["Catálogo por categoria", "Lista compartilhada", "Modo mercado", "Preços"], "s": ["mercado"]}],
+        "mobile":[{"t":"App de pedidos","d":"Pedido, entrega e pontos de fidelidade no celular.","c":"var(--red)"},{"t":"App de campo","d":"Equipe externa registrando visitas mesmo sem internet.","c":"var(--pink)"}],
+        "auto":[{"t":"Emissor de boletos","d":"Boletos em PDF gerados e enviados automaticamente.","c":"var(--orange)"},{"t":"Integração ERP","d":"Pedidos da loja caindo direto no sistema financeiro.","c":"var(--red)"}],
+        "ia":[{"t":"Bit","d":"Agente de IA pessoal que vive na área de trabalho e age no computador.","c":"var(--pink)","img":"img/bit-card.png","p":"bit"}],
+        "design":[{"t":"Identidade digital","d":"Marca, site e kit visual para um lançamento.","c":"var(--orange)"}]
+      }</script>
     </div>
   </section>
 
@@ -276,14 +372,83 @@ body:not(.ready) .line1>span,body:not(.ready) .line2>span{animation-play-state:p
   <section id="contato" class="final">
     <div class="wrap">
       <h2 class="rv">Pronto para dar a <em>virada</em>?</h2>
-      <a class="cta rv" style="--d:.15s" href="mailto:viradaDigitalBT@gmail.com">viradaDigitalBT@gmail.com</a>
+      <form class="lead rv" style="--d:.15s" id="lead">
+        <input type="hidden" name="_subject" value="Novo contato pelo site — Virada Digital">
+        <input type="hidden" name="_template" value="table">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+        <label>Nome *<input name="nome" required minlength="2" autocomplete="name"></label>
+        <label>Empresa<input name="empresa" autocomplete="organization"></label>
+        <label>Email *<input type="email" name="email" id="lead-email" required autocomplete="email" placeholder="voce@empresa.com"></label>
+        <label>WhatsApp / telefone<input type="tel" name="telefone" id="lead-tel" autocomplete="tel" inputmode="numeric" maxlength="15" placeholder="(00) 00000-0000"></label>
+        <label class="full">Interesse *
+          <select name="interesse" required>
+            <option value="">Selecione…</option>
+            <option>Aplicações web</option><option>Apps mobile</option><option>Automação e integrações</option>
+            <option>IA aplicada</option><option>Design de produto</option><option>Outro / ainda não sei</option>
+          </select></label>
+        <label class="full">Conte sobre o projeto<textarea name="mensagem" placeholder="O que você quer construir, prazos, dúvidas…"></textarea></label>
+        <button class="cta full" type="submit">Quero que entrem em contato</button>
+        <p class="msg full" id="lead-msg" aria-live="polite"></p>
+      </form>
+      <p class="alt rv" style="--d:.25s">Prefere email? <a href="mailto:viradaDigitalBT@gmail.com">viradaDigitalBT@gmail.com</a></p>
     </div>
   </section>
+  <dialog id="projeto" aria-label="Projeto">
+    <button class="close" aria-label="Fechar">✕</button>
+        <article class="prod p-bit" data-p="bit">
+          <div class="txt"><span class="tag">IA aplicada · Desktop</span><h3>Bit</h3>
+            <p>Um agente de IA pessoal que mora na sua área de trabalho. Conversa por texto ou voz, lembra de você e ajuda no computador de verdade — pesquisa, abre programas, organiza arquivos — sempre pedindo permissão.</p>
+            <ul><li>Agente com acesso à máquina</li><li>Voz</li><li>Memória</li><li>Vários modelos de IA</li></ul>
+            <a class="go" href="#" target="_blank" rel="noopener">Conhecer o Bit ↗</a></div>
+          <div class="art"><span class="bubble">Feito! Salvei o resumo na sua pasta 👻</span><img src="img/bit.png" alt="Bit, o assistente"></div>
+        </article>
+        <article class="prod p-app" data-p="app"></article>
+  </dialog>
+
 </main>
 
 <footer><div class="wrap"><span>© 2026 Virada Digital</span><span>Fábrica de software</span></div></footer>
 
 <script>
+// serviços: categoria lateral mostra os projetos ao lado
+(()=>{const data=JSON.parse(document.getElementById('projetos').textContent),work=document.getElementById('work'),btns=[...document.querySelectorAll('.list button')];
+function show(k){btns.forEach(b=>b.classList.toggle('on',b.dataset.f===k));
+work.innerHTML='<span class="lbl">Projetos</span>'+(data[k]||[]).map((p,i)=>`<article class="proj" style="animation-delay:${i*.08}s"><div class="cover${p.img?' shot':''}${p.p==='bit'?' bitc':''}" style="--c:${p.c||'var(--bg2)'}">${p.img?`<img src="${p.img}" alt="">`:''}</div><div class="body"><h4>${p.t}</h4><p>${p.d}</p>${p.p?`<button class="lnk" data-open="${p.p}" data-t="${p.t}">Ver projeto ↗</button>`:`<a class="lnk" href="${p.u||'#contato'}"${p.u?' target="_blank" rel="noopener"':''}>${p.u?'Ver projeto':'Quero algo assim'} ↗</a>`}</div></article>`).join('')}
+const dlg=document.getElementById('projeto');
+const appEl=dlg.querySelector('.p-app'),all=Object.values(data).flat();
+function fillApp(p){appEl.style.setProperty('--a',p.a);
+  appEl.innerHTML=`<div class="top"><div><span class="tag">${p.tag}</span><h3>${p.t}</h3><p>${p.long}</p><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul><div class="from">Faz parte da <b>Freedom</b>, nossa plataforma de apps gratuitos com login único.</div></div><a class="go" href="${p.u}" target="_blank" rel="noopener">Abrir o ${p.t} ↗</a></div>
+  <div class="main"><img src="img/freedom/${p.s[0]}.jpg" alt="Tela do ${p.t}"></div>`+(p.s.length>1?`<div class="thumbs">${p.s.map((x,i)=>`<button class="${i?'':'on'}" data-s="${x}"><img src="img/freedom/${x}.jpg" alt=""></button>`).join('')}</div>`:'<div style="height:clamp(24px,3vw,40px)"></div>');
+  appEl.querySelectorAll('.thumbs button').forEach(b=>b.onclick=()=>{appEl.querySelector('.main img').src=`img/freedom/${b.dataset.s}.jpg`;appEl.querySelectorAll('.thumbs button').forEach(x=>x.classList.toggle('on',x===b))});}
+work.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;const k=b.dataset.open;
+  if(k==='app')fillApp(all.find(p=>p.t===b.dataset.t));
+  dlg.querySelectorAll('.prod').forEach(p=>p.hidden=p.dataset.p!==k);dlg.showModal();dlg.scrollTop=0;});
+dlg.querySelector('.close').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+btns.forEach(b=>{b.onclick=()=>show(b.dataset.f)});show(btns[0].dataset.f);})();
+// formulário de contato → email da Virada via FormSubmit
+const tel=document.getElementById('lead-tel'),mail=document.getElementById('lead-email');
+tel.addEventListener('input',()=>{
+  const d=tel.value.replace(/\D/g,'').slice(0,11);
+  tel.value=d.length>10?d.replace(/(\d{2})(\d{5})(\d{0,4})/,'($1) $2-$3')
+    :d.length>6?d.replace(/(\d{2})(\d{4})(\d{0,4})/,'($1) $2-$3')
+    :d.length>2?d.replace(/(\d{2})(\d+)/,'($1) $2'):d.replace(/(\d+)/,'($1');
+  tel.setCustomValidity('');
+});
+mail.addEventListener('input',()=>mail.setCustomValidity(''));
+document.getElementById('lead').addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.target,b=f.querySelector('button'),m=document.getElementById('lead-msg');
+  const dt=tel.value.replace(/\D/g,'');
+  mail.setCustomValidity(/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(mail.value.trim())?'':'Informe um email válido, ex.: voce@empresa.com');
+  tel.setCustomValidity(!dt||dt.length>=10?'':'Telefone incompleto: DDD + número');
+  if(!f.reportValidity())return;
+  b.disabled=true;m.textContent='Enviando…';
+  try{
+    const r=await fetch('https://formsubmit.co/ajax/viradaDigitalBT@gmail.com',{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)});
+    if(!r.ok)throw 0;f.reset();m.textContent='Recebemos! Vamos entrar em contato em breve.';
+  }catch{m.textContent='Não foi possível enviar agora. Escreva para viradaDigitalBT@gmail.com.'}
+  b.disabled=false;
+});
 // scroll progress + parallax
 const bar=document.getElementById('bar'),shapes=[...document.querySelectorAll('.shape')];
 function onScroll(){
