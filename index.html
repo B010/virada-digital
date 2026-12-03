@@ -325,6 +325,7 @@ body:not(.ready) .line1>span,body:not(.ready) .line2>span{animation-play-state:p
           <button class="rv" data-f="auto"><div>Automação e integrações<small>APIs, fluxos e rotinas que tiram trabalho manual do caminho.</small></div><span class="arr">↗</span></button>
           <button class="rv" data-f="ia"><div>IA aplicada<small>Agentes e recursos inteligentes dentro do seu produto.</small></div><span class="arr">↗</span></button>
           <button class="rv" data-f="design"><div>Design de produto<small>UX, UI e identidade digital.</small></div><span class="arr">↗</span></button>
+          <button class="rv" data-f="port"><div>Portfólios<small>Sites pessoais que mostram quem você é e o que já fez.</small></div><span class="arr">↗</span></button>
         </div>
         <div class="work" id="work"><span class="lbl">Projetos</span></div>
       </div>
@@ -334,7 +335,8 @@ body:not(.ready) .line1>span,body:not(.ready) .line2>span{animation-play-state:p
         "mobile":[{"t":"App de pedidos","d":"Pedido, entrega e pontos de fidelidade no celular.","c":"var(--red)"},{"t":"App de campo","d":"Equipe externa registrando visitas mesmo sem internet.","c":"var(--pink)"}],
         "auto":[{"t":"Emissor de boletos","d":"Boletos em PDF gerados e enviados automaticamente.","c":"var(--orange)"},{"t":"Integração ERP","d":"Pedidos da loja caindo direto no sistema financeiro.","c":"var(--red)"}],
         "ia":[{"t": "Bit", "d": "Agente de IA pessoal que mora na área de trabalho e age no computador.", "img": "img/anim/bit.webp", "p": "app", "a": "#60a5fa", "u": "https://d13r9t5jtn8u15.cloudfront.net/", "tag": "IA aplicada · Windows", "fr": 0, "long": "Um pet assistente que fica num cantinho da tela. Você conversa com ele por texto ou voz, e ele ajuda de verdade no computador: abre programas, lê e resume arquivos, organiza pastas e lembra do que importa — sempre pedindo sua permissão antes de agir.", "f": ["Texto e voz", "Usa mouse e teclado", "Memória própria", "Pede permissão", "Lembretes"], "s": ["img/anim/bit.webp", "img/anim/bit-chat.webp", "img/bit/recursos.jpg", "img/bit/diferenca.jpg", "img/bit/seguranca.jpg"]}],
-        "design":[{"t":"Identidade digital","d":"Marca, site e kit visual para um lançamento.","c":"var(--orange)"}]
+        "design":[{"t":"Identidade digital","d":"Marca, site e kit visual para um lançamento.","c":"var(--orange)"}],
+        "port":[{"t": "Portfólio de desenvolvedor", "d": "Site pessoal de um dev full stack, com skills e projetos.", "img": "img/anim/portfolio.webp", "p": "app", "a": "#818cf8", "u": "https://portfolio-ten-iota-74.vercel.app", "tag": "Portfólio · Web", "b": "Abrir o portfólio", "fr": 0, "long": "Um portfólio de desenvolvedor full stack e tech lead: apresentação, idiomas, ranking no CodersRank, skills e tecnologias, projetos com links para o GitHub e contato — num visual escuro com fundo animado.", "f": ["Next.js", "Fundo animado", "Ranking CodersRank", "Projetos e contato"], "s": ["img/portfolio/topo.jpg", "img/portfolio/sobre.jpg", "img/portfolio/projetos.jpg"]}]
       }</script>
     </div>
   </section>
@@ -404,7 +406,7 @@ const dlg=document.getElementById('projeto');
 const appEl=dlg.querySelector('.p-app'),all=Object.values(data).flat();
 const src=x=>x.includes('/')?x:`img/freedom/${x}.jpg`;
 function fillApp(p){appEl.style.setProperty('--a',p.a);
-  appEl.innerHTML=`<div class="top"><div><span class="tag">${p.tag}</span><h3>${p.t}</h3><p>${p.long}</p><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul>${p.fr===0?'':'<div class="from">Faz parte da <b>Freedom</b>, nossa plataforma de apps gratuitos com login único.</div>'}</div><a class="go" href="${p.u}" target="_blank" rel="noopener">Abrir o ${p.t} ↗</a></div>
+  appEl.innerHTML=`<div class="top"><div><span class="tag">${p.tag}</span><h3>${p.t}</h3><p>${p.long}</p><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul>${p.fr===0?'':'<div class="from">Faz parte da <b>Freedom</b>, nossa plataforma de apps gratuitos com login único.</div>'}</div><a class="go" href="${p.u}" target="_blank" rel="noopener">${p.b||`Abrir o ${p.t}`} ↗</a></div>
   <div class="main"><img src="${src(p.s[0])}" alt="Tela do ${p.t}"></div>`+(p.s.length>1?`<div class="thumbs">${p.s.map((x,i)=>`<button class="${i?'':'on'}" data-s="${x}"><img src="${src(x)}" alt=""></button>`).join('')}</div>`:'<div style="height:clamp(24px,3vw,40px)"></div>');
   appEl.querySelectorAll('.thumbs button').forEach(b=>b.onclick=()=>{appEl.querySelector('.main img').src=src(b.dataset.s);appEl.querySelectorAll('.thumbs button').forEach(x=>x.classList.toggle('on',x===b))});}
 work.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;const k=b.dataset.open;
