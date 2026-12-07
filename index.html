@@ -266,6 +266,54 @@ body:not(.ready) .line1>span,body:not(.ready) .line2>span{animation-play-state:p
   .grid4{grid-template-columns:1fr 1fr}
   .s4{display:none}
 }
+/* ===== mobile ===== */
+.menu-btn{display:none}
+.svc-info,.svc-dots{display:none}
+@media(max-width:860px){
+  header{inset:0 0 auto;padding:12px var(--gut);transition:background .3s,box-shadow .3s}
+  header.solid,header.open{background:rgba(46,10,38,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(255,244,238,.1)}
+  header .cta{padding:10px 16px;font-size:13px;margin-left:auto;margin-right:10px}
+  .menu-btn{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,244,238,.08);color:var(--ink);font-size:18px;cursor:pointer}
+  header.open nav{display:flex;position:absolute;top:100%;left:0;right:0;transform:none;flex-direction:column;gap:0;padding:8px var(--gut) 20px;border-radius:0;border:0;background:rgba(46,10,38,.96);backdrop-filter:blur(14px)}
+  header.open nav a{padding:16px 0;font-size:15px;border-bottom:1px solid rgba(255,244,238,.1);border-radius:0}
+  .hero{min-height:88svh;padding-top:110px}
+  .hero h1{font-size:clamp(52px,15vw,96px)}
+  .hero p{font-size:17px}
+  .s1{width:62vw;right:-22vw;top:-14vw}.s2{width:44vw;right:6vw;bottom:-14vw}.s3{width:30vw;top:16vh}
+  section{padding:clamp(72px,18vw,120px) 0}
+  /* serviços: categorias em chips + projetos em carrossel */
+  .svc{gap:20px}
+  .list{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);margin:0 calc(var(--gut)*-1);padding:2px var(--gut) 6px;scrollbar-width:none}
+  .list::-webkit-scrollbar{display:none}
+  .list button{width:auto;flex:none;scroll-snap-align:start;padding:10px 18px;border:1px solid rgba(255,244,238,.22);border-radius:999px;font:400 14px/1.2 "DM Sans",sans-serif;white-space:nowrap}
+  .list button small,.list button .arr{display:none}
+  .list button:hover,.list button.on{padding-left:18px;background:var(--grad);border-color:transparent;color:var(--ink)}
+  .list button.rv{opacity:1;transform:none}
+  .work,.work{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--gut)*-1);padding:0 var(--gut) 8px;scrollbar-width:none}
+  .work::-webkit-scrollbar{display:none}
+  .work{scroll-padding-inline:var(--gut);align-items:stretch}
+  .work .lbl{display:none}
+  .proj{flex:0 0 84%;scroll-snap-align:start}
+  .proj .body{flex:1;display:flex;flex-direction:column}
+  .proj .lnk{margin-top:auto;padding-top:12px;align-self:flex-start;text-align:left}
+  .svc-info{display:flex;justify-content:space-between;align-items:baseline;gap:16px;color:var(--mute);font-size:15px;line-height:1.45}
+  .svc-info b{flex:none;font-weight:400;font-size:13px;letter-spacing:.12em;color:var(--orange)}
+  .svc-dots{display:flex;justify-content:center;gap:6px;margin-top:6px}
+  .svc-dots i{width:6px;height:6px;border-radius:999px;background:rgba(255,244,238,.25);transition:width .3s,background .3s}
+  .svc-dots i.on{width:20px;background:var(--grad)}
+  .card{min-height:240px;padding:26px}
+  .card h3{font-size:30px}
+  .grid4{gap:28px 20px}
+  #projeto{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh}
+  .p-app .top{padding:64px 22px 20px}
+  .p-app .main{margin:0 14px}
+  .p-app .thumbs{overflow-x:auto;padding:14px}
+  .p-app .thumbs button{flex:none;width:96px}
+  .p-app .go{justify-self:start}
+  .final h2{margin-bottom:28px}
+  footer .wrap{flex-direction:column;gap:6px}
+}
+@media(hover:none){.card:hover,.stat:hover,.prod:hover{transform:none}.list button:hover:not(.on){padding-left:18px;background:none;color:inherit}}
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
   .rv,.line1>span,.line2>span{opacity:1;transform:none}
@@ -286,6 +334,7 @@ body:not(.ready) .line1>span,body:not(.ready) .line2>span{animation-play-state:p
     <a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#processo">Processo</a><a href="#numeros">Números</a>
   </nav>
   <a class="cta" href="#contato">Vamos conversar</a>
+  <button class="menu-btn" id="menu" aria-label="Menu" aria-expanded="false">☰</button>
 </header>
 
 <main id="top">
@@ -307,10 +356,10 @@ body:not(.ready) .line1>span,body:not(.ready) .line2>span{animation-play-state:p
 
   <section id="sobre">
     <div class="wrap">
-      <div class="head rv"><span class="eyebrow">Sobre /</span><h2>Pequenos o bastante para cuidar. Técnicos o bastante para entregar.</h2></div>
+      <div class="head rv"><span class="eyebrow">Sobre /</span><h2>Próximos o bastante para ouvir. Técnicos o bastante para entregar.</h2></div>
       <div class="two">
-        <p class="rv">A Virada nasceu de uma dupla que acredita que software bom é simples de usar e sólido por baixo. Cada projeto tem gente de verdade por trás, do primeiro rascunho ao deploy.</p>
-        <p class="rv" style="--d:.15s;max-width:none;font:300 clamp(22px,2.6vw,34px)/1.3 Fraunces,serif;color:var(--ink)">Trabalhamos lado a lado com você, em ciclos curtos e com entregas que dá para ver funcionando.</p>
+        <p class="rv">A Virada nasceu da união de dois sócios com mais de 12 anos de experiência no mercado de tecnologia. Acreditamos que software bom é simples de usar e sólido por baixo. Cada projeto é acompanhado de perto por quem realmente entende e constrói a sua solução — do primeiro rascunho ao deploy.</p>
+        <p class="rv" style="--d:.15s;max-width:none;font:300 clamp(22px,2.6vw,34px)/1.3 Fraunces,serif;color:var(--ink)">Trabalhamos lado a lado com você em ciclos curtos, transformando sua ideia em entregas reais e testáveis em até 14 dias.</p>
       </div>
     </div>
   </section>
@@ -327,7 +376,9 @@ body:not(.ready) .line1>span,body:not(.ready) .line2>span{animation-play-state:p
           <button class="rv" data-f="design"><div>Design de produto<small>UX, UI e identidade digital.</small></div><span class="arr">↗</span></button>
           <button class="rv" data-f="port"><div>Portfólios<small>Sites pessoais que mostram quem você é e o que já fez.</small></div><span class="arr">↗</span></button>
         </div>
+        <p class="svc-info" id="svc-info"></p>
         <div class="work" id="work"><span class="lbl">Projetos</span></div>
+        <div class="svc-dots" id="svc-dots"></div>
       </div>
       <!-- ESBOÇO: trocar pelos projetos reais. c = cor da capa (ou troque por uma imagem) -->
       <script type="application/json" id="projetos">{
@@ -398,10 +449,21 @@ body:not(.ready) .line1>span,body:not(.ready) .line2>span{animation-play-state:p
 <footer><div class="wrap"><span>© 2026 Virada Digital</span><span>Fábrica de software</span></div></footer>
 
 <script>
+// menu mobile + header sólido ao rolar
+(()=>{const h=document.querySelector('header'),m=document.getElementById('menu');
+m.onclick=()=>{const o=h.classList.toggle('open');m.setAttribute('aria-expanded',o);m.textContent=o?'✕':'☰'};
+h.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{h.classList.remove('open');m.textContent='☰'}));
+const f=()=>h.classList.toggle('solid',scrollY>30);addEventListener('scroll',f,{passive:true});f();})();
 // serviços: categoria lateral mostra os projetos ao lado
 (()=>{const data=JSON.parse(document.getElementById('projetos').textContent),work=document.getElementById('work'),btns=[...document.querySelectorAll('.list button')];
-function show(k){btns.forEach(b=>b.classList.toggle('on',b.dataset.f===k));
-work.innerHTML='<span class="lbl">Projetos</span>'+(data[k]||[]).map((p,i)=>`<article class="proj" style="animation-delay:${i*.08}s"><div class="cover${p.img?' shot':''}" style="--c:${p.c||'var(--bg2)'}">${p.img?`<img src="${p.img}" alt="">`:''}</div><div class="body"><h4>${p.t}</h4><p>${p.d}</p>${p.p?`<button class="lnk" data-open="${p.p}" data-t="${p.t}">Ver projeto ↗</button>`:`<a class="lnk" href="${p.u||'#contato'}"${p.u?' target="_blank" rel="noopener"':''}>${p.u?'Ver projeto':'Quero algo assim'} ↗</a>`}</div></article>`).join('')}
+const info=document.getElementById('svc-info'),dots=document.getElementById('svc-dots');
+function syncDots(){const c=[...work.querySelectorAll('.proj')];if(!c.length)return;const i=Math.round(work.scrollLeft/(c[0].offsetWidth+14));[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===Math.min(i,c.length-1)))}
+work.addEventListener('scroll',syncDots,{passive:true});
+function show(k,first){btns.forEach(b=>b.classList.toggle('on',b.dataset.f===k));
+const cur=btns.find(b=>b.dataset.f===k),n=(data[k]||[]).length;info.innerHTML=`<span>${cur.querySelector('small').textContent}</span><b>${n} projeto${n>1?'s':''}</b>`;
+dots.innerHTML=n>1?'<i></i>'.repeat(n):'';
+if(!first&&innerWidth<=860){cur.parentNode.scrollTo({left:cur.offsetLeft-cur.parentNode.offsetWidth/2+cur.offsetWidth/2,behavior:'smooth'});}
+work.innerHTML='<span class="lbl">Projetos</span>'+(data[k]||[]).map((p,i)=>`<article class="proj" style="animation-delay:${i*.08}s"><div class="cover${p.img?' shot':''}" style="--c:${p.c||'var(--bg2)'}">${p.img?`<img src="${p.img}" alt="">`:''}</div><div class="body"><h4>${p.t}</h4><p>${p.d}</p>${p.p?`<button class="lnk" data-open="${p.p}" data-t="${p.t}">Ver projeto ↗</button>`:`<a class="lnk" href="${p.u||'#contato'}"${p.u?' target="_blank" rel="noopener"':''}>${p.u?'Ver projeto':'Quero algo assim'} ↗</a>`}</div></article>`).join('');work.scrollLeft=0;syncDots()}
 const dlg=document.getElementById('projeto');
 const appEl=dlg.querySelector('.p-app'),all=Object.values(data).flat();
 const src=x=>x.includes('/')?x:`img/freedom/${x}.jpg`;
@@ -414,7 +476,7 @@ work.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)
   dlg.querySelectorAll('.prod').forEach(p=>p.hidden=p.dataset.p!==k);dlg.showModal();dlg.scrollTop=0;});
 dlg.querySelector('.close').onclick=()=>dlg.close();
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-btns.forEach(b=>{b.onclick=()=>show(b.dataset.f)});show(btns[0].dataset.f);})();
+btns.forEach(b=>{b.onclick=()=>show(b.dataset.f)});show(btns[0].dataset.f,1);})();
 // formulário de contato → email da Virada via FormSubmit
 const tel=document.getElementById('lead-tel'),mail=document.getElementById('lead-email');
 tel.addEventListener('input',()=>{
