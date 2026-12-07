@@ -266,6 +266,20 @@ body:not(.ready) .line1>span,body:not(.ready) .line2>span{animation-play-state:p
   .grid4{grid-template-columns:1fr 1fr}
   .s4{display:none}
 }
+/* janela do projeto: acabamento */
+#projeto{background:var(--bg2);border-radius:18px;border:1px solid rgba(255,255,255,.1);box-shadow:0 40px 120px -30px #000;scrollbar-width:thin;scrollbar-color:rgba(255,244,238,.25) transparent;overscroll-behavior:contain}
+#projeto::-webkit-scrollbar{width:8px}
+#projeto::-webkit-scrollbar-track{background:transparent}
+#projeto::-webkit-scrollbar-thumb{background:rgba(255,244,238,.22);border-radius:8px}
+#projeto .close{background:rgba(255,244,238,.12);color:var(--ink);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px);transition:background .3s}
+#projeto .close:hover{background:rgba(255,244,238,.25)}
+.p-app .top{padding-right:clamp(80px,8vw,110px)}
+.p-app .main{background:#0b0b10;display:grid;place-items:center}
+.p-app .main img{max-height:62vh;width:auto;max-width:100%;object-fit:contain}
+.p-app .thumbs{justify-content:center;flex-wrap:wrap;gap:12px}
+.p-app .thumbs button{width:110px;border-radius:10px;opacity:.5}
+@media(max-width:860px){#projeto{border-radius:0;border:0}.p-app .top{padding-right:22px}.p-app .main img{max-height:none;width:100%}.p-app .thumbs{flex-wrap:nowrap;justify-content:flex-start}}
+
 /* ===== mobile ===== */
 .menu-btn{display:none}
 .svc-info,.svc-dots{display:none}
