@@ -486,12 +486,24 @@ tel.addEventListener('input',()=>{
     :d.length>2?d.replace(/(\d{2})(\d+)/,'($1) $2'):d.replace(/(\d+)/,'($1');
   tel.setCustomValidity('');
 });
+// telefone BR: DDD válido; celular = 11 dígitos começando com 9; fixo = 10 dígitos começando com 2-5
+const DDDS=new Set('11 12 13 14 15 16 17 18 19 21 22 24 27 28 31 32 33 34 35 37 38 41 42 43 44 45 46 47 48 49 51 53 54 55 61 62 63 64 65 66 67 68 69 71 73 74 75 77 79 81 82 83 84 85 86 87 88 89 91 92 93 94 95 96 97 98 99'.split(' '));
+function telErro(d){
+  if(!d)return '';
+  if(d.length<10)return 'Telefone incompleto: DDD + número';
+  if(new Set(d.slice(2)).size===1)return 'Número inválido';
+  if(!DDDS.has(d.slice(0,2)))return 'DDD inválido';
+  if(d.length===11&&d[2]!=='9')return 'Celular deve começar com 9 depois do DDD';
+  if(d.length===10&&!/[2-5]/.test(d[2]))return 'Número inválido: celular tem 9 dígitos, fixo começa com 2 a 5';
+  return '';
+}
+tel.addEventListener('blur',()=>{tel.setCustomValidity(telErro(tel.value.replace(/\D/g,'')));if(tel.validationMessage)tel.reportValidity()});
 mail.addEventListener('input',()=>mail.setCustomValidity(''));
 document.getElementById('lead').addEventListener('submit',async e=>{
   e.preventDefault();const f=e.target,b=f.querySelector('button'),m=document.getElementById('lead-msg');
   const dt=tel.value.replace(/\D/g,'');
   mail.setCustomValidity(/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(mail.value.trim())?'':'Informe um email válido, ex.: voce@empresa.com');
-  tel.setCustomValidity(!dt||dt.length>=10?'':'Telefone incompleto: DDD + número');
+  tel.setCustomValidity(telErro(dt));
   if(!f.reportValidity())return;
   b.disabled=true;m.textContent='Enviando…';
   try{
